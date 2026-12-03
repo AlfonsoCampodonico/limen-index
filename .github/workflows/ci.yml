@@ -1,0 +1,34 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+env:
+  LIMEN_VERSION: 0.8.11
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Limen
+        run: |
+          base=https://github.com/AlfonsoCampodonico/homebrew-limen/releases/download/v$LIMEN_VERSION
+          curl -fsSLO "$base/limen_${LIMEN_VERSION}_amd64.deb"
+          curl -fsSL "$base/SHA256SUMS" | grep "  limen_${LIMEN_VERSION}_amd64.deb\$" | sha256sum -c -
+          sudo apt-get update
+          sudo apt-get install -y "./limen_${LIMEN_VERSION}_amd64.deb"
+      - name: The index reads
+        run: LIMEN_INDEX=. limen search
+      - name: Every entry matches its tag
+        run: |
+          set -eu
+          for f in *.toml; do
+            awk -F'"' '/^name = /{n=$2} /^tag = /{print n "@" $2}' "$f"
+          done | while read -r spec; do
+            echo "limen add $spec"
+            dir=$(mktemp -d)
+            (cd "$dir" && LIMEN_INDEX="$GITHUB_WORKSPACE" limen add "$spec")
+          done

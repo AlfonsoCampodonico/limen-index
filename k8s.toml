@@ -1,0 +1,7 @@
+[[package]]
+name = "k8s"
+git = "https://github.com/AlfonsoCampodonico/limen-k8s.git"
+tag = "v0.1.0"
+commit = "69e87c2160b47c5c6cb6537ee9dae8a1a294113e"
+description = "Kubernetes v1.36 types: structs, constructors and API paths"
+caps = []
