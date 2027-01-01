@@ -52,6 +52,45 @@ fails before review.
 Don't move a published tag: `limen add` refuses a tag that no longer points
 at the indexed commit. Tag a new version instead.
 
+## Security problems
+
+`limen audit` tells people whose program has a version of a package with a
+known security problem, and which version to take instead; `limen add` warns
+of them too. Both read the files in `advisories/`, one for each problem,
+named after its `id`. They are in the first Limen after 0.9.32, and older
+ones skip that directory.
+
+```
+[[advisory]]
+id = "LIMEN-2027-0001"
+package = "color"
+affected = ["..<v1.2.1", "v2.0.0..<v2.0.3"]
+severity = "high"
+title = "Escape codes in a name reach the terminal"
+url = "https://example.com/color/advisories/1"
+```
+
+- `id` is `LIMEN-`, the year and the next free number.
+- `package` is a package of this index, whose versions `affected` names:
+  `v1.0.0..<v1.2.1` from the first to before the second, which fixes it,
+  `v1.0.0..=v1.2.0` up to and with the second, `v1.0.0..` every one since
+  then, while nothing fixes it, or `v1.0.0` that one. Without the first
+  version, as in `..<v1.2.1`, it is every one before.
+- `severity` is `critical`, `high`, `medium` or `low`.
+- `title` says in one line what can happen. `url`, which may be left out, is
+  where to read more.
+
+To report a problem, tell the package's author first, in private. Once a
+version fixes it:
+
+1. Publish that version, with its entry here (see above), so that
+   `limen audit` can name it.
+2. Open a pull request that adds the advisory as `advisories/ID.toml`. It is
+   public from then on.
+
+An advisory can be corrected later, for example when a version turns out to
+have the problem too. CI checks its fields, and that its package is here.
+
 ## Using another index
 
 `LIMEN_INDEX` overrides this one: a git URL, a directory of `.toml` files, or

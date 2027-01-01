@@ -22,6 +22,8 @@ jobs:
           sudo apt-get install -y "./limen_${LIMEN_VERSION}_amd64.deb"
       - name: The index reads
         run: LIMEN_INDEX=. limen search
+      - name: The advisories are right
+        run: python3 .github/advisories.py .
       - name: Every entry matches its tag
         run: |
           set -eu
