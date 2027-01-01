@@ -1,0 +1,8 @@
+[[package]]
+name = "live"
+git = "https://github.com/AlfonsoCampodonico/limen-lang.git"
+dir = "packages/live"
+tag = "v0.9.33"
+commit = "db07c08460e80b7ee11221537a142c42616268f9"
+description = "Live pages: drawn on the server, updated over a WebSocket, with no JavaScript to write"
+caps = ["net", "clock", "rand"]
