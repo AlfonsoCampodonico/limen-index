@@ -1,0 +1,8 @@
+[[package]]
+name = "pdf"
+git = "https://github.com/AlfonsoCampodonico/limen-lang.git"
+dir = "packages/pdf"
+tag = "v0.9.32"
+commit = "0efb4e96f68bbff748c3b9deddddd65f16c7f1f3"
+description = "PDFs such as invoices and reports from blocks: text in any font, tables, pictures, page numbers"
+caps = []

@@ -1,0 +1,8 @@
+[[package]]
+name = "mcp"
+git = "https://github.com/AlfonsoCampodonico/limen-lang.git"
+dir = "packages/mcp"
+tag = "v0.9.32"
+commit = "0efb4e96f68bbff748c3b9deddddd65f16c7f1f3"
+description = "Model Context Protocol servers: functions and API routes as tools for AI agents, over HTTP or standard input and output"
+caps = ["net", "stdout", "stdin"]

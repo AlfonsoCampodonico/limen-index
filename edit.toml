@@ -1,0 +1,8 @@
+[[package]]
+name = "edit"
+git = "https://github.com/AlfonsoCampodonico/limen-lang.git"
+dir = "packages/edit"
+tag = "v0.9.32"
+commit = "0efb4e96f68bbff748c3b9deddddd65f16c7f1f3"
+description = "Edits videos and sound: a description of the edit as plain data, rendered by ffmpeg"
+caps = ["exec"]

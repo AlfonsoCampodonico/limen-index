@@ -1,0 +1,8 @@
+[[package]]
+name = "workflow"
+git = "https://github.com/AlfonsoCampodonico/limen-lang.git"
+dir = "packages/workflow"
+tag = "v0.9.32"
+commit = "0efb4e96f68bbff748c3b9deddddd65f16c7f1f3"
+description = "Durable workflows: steps that go on where they stopped after a crash or a deploy, kept in Postgres or SQLite"
+caps = ["net", "clock"]
